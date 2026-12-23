@@ -27,7 +27,7 @@ Notes:
 
 - The API key acts as the account owner, so keep it private.
 - Regenerating the key in **Account → Integrations** revokes the previous one immediately.
-- Template (`/api/Product/...`) and image upload endpoints accept an API key. Team management endpoints (`/api/Team`) require a JWT token.
+- Template (`/api/Product/...`), image upload and vector upload (`/api/Vector/...`) endpoints accept an API key. Team management endpoints (`/api/Team`) require a JWT token.
 
 ## Obtaining a JWT Token
 
@@ -50,11 +50,13 @@ grant_type=password&username=YOUR_USERNAME&password=YOUR_PASSWORD
 {
     "access_token": "eyJhbGciOi...",
     "token_type": "Bearer",
-    "expires_in": 2592000
+    "expires_in": 3600
 }
 ```
 
 The `access_token` is the JWT token to use in the `Authorization` header of subsequent API calls.
+
+The token is valid for 1 hour (`expires_in`, in seconds). After that, requests return `401 Unauthorized` and you need to request a new token. Changing the account password also invalidates existing tokens. For long-running integrations, use an API key instead.
 
 **Example using cURL:**
 
