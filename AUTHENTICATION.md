@@ -25,7 +25,8 @@ curl "https://app.customily.com/api/Product/GetProductsCount" \
 
 Notes:
 
-- The API key acts as the account owner, so keep it private.
+- The API key acts as the account owner, so keep it private. Use it only from your server, never in code that runs in the browser.
+- [Standalone integration](Standalone%20Integration) endpoints that require authentication (`/api/standalone/item/...`) accept an API key.
 - Regenerating the key in **Account → Integrations** revokes the previous one immediately.
 - Template (`/api/Product/...`) and image upload endpoints accept an API key. Team management endpoints (`/api/Team`) require a JWT token.
 

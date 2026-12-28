@@ -101,11 +101,12 @@ This is by design: since Customily charges per production file generated and the
 
 You should call this endpoint **after the shopper has checked out** (i.e., after payment is confirmed), not when the item is added to the cart.
 
-Call the `/standalone/item/generate` endpoint with the production file URL and a JWT token for authentication:
+Call the `/standalone/item/generate` endpoint from your server with the production file URL and your [API key](../AUTHENTICATION.md#using-an-api-key):
 
 ```
 POST https://sh.customily.com/api/standalone/item/generate
-Authorization: Bearer <JWT_TOKEN>
+x-api-key: YOUR_API_KEY
+Content-Type: application/json
 ```
 
 **Request body:**
@@ -120,14 +121,30 @@ Authorization: Bearer <JWT_TOKEN>
 | Field   | Type   | Required | Description                                                        |
 | ------- | ------ | -------- | ------------------------------------------------------------------ |
 | `url`   | string | Yes      | The production file URL from `exportedFiles[].url`                 |
-| `shop`  | string | Yes      | Your store identifier                                              |
+| `shop`  | string | Yes      | Your store identifier, exactly as registered in Customily          |
 | `order` | string | No       | Optional order reference from your platform                        |
+
+**Example:**
+
+```bash
+curl -X POST "https://sh.customily.com/api/standalone/item/generate" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://cdn.customily.com/ExportFile/customilyUser/330afd39-6ef1-4b9c-8893-6ef2033d4791.png",
+    "shop": "standalone.customily.com"
+  }'
+```
 
 **Response:** `200 OK` — `"File generated successfully"`
 
+A `401 Unauthorized` means that the API key is not valid or that `shop` is not one of your account's stores.
+
 > Note: The `url` must be hosted on a `*.customily.com` domain.
 
-See [Authentication](https://app.customily.com/swagger/index.html?url=/swagger/v1/swagger.json#/Authentication/GetToken) for how to obtain the JWT token.
+> **Important:** The API key gives access to your account. Call this endpoint only from your server, and never include the key in your product page or any other code that runs in the browser.
+
+See [Authentication](../AUTHENTICATION.md) for how to get your API key.
 
 ## 3. Complete Example
 
