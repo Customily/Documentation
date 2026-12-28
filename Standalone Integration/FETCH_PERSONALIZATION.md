@@ -14,14 +14,14 @@ However, if you only stored the `personalizationGUID`, you can retrieve the full
 
 ```
 GET https://sh.customily.com/api/standalone/item/{personalizationGUID}
-Authorization: Bearer <JWT_TOKEN>
+x-api-key: YOUR_API_KEY
 ```
 
 **Example:**
 
 ```bash
 curl -X GET "https://sh.customily.com/api/standalone/item/a1b2c3d4-e5f6-7890-abcd-ef1234567890" \
-  -H "Authorization: Bearer eyJhbGciOi..."
+  -H "x-api-key: YOUR_API_KEY"
 ```
 
 **Response:**
@@ -60,18 +60,31 @@ If you passed an `orderId` when creating the cart record, you can retrieve all p
 
 ```
 GET https://sh.customily.com/api/standalone/item?orderId={orderId}
-Authorization: Bearer <JWT_TOKEN>
+x-api-key: YOUR_API_KEY
 ```
 
 **Example:**
 
 ```bash
 curl -X GET "https://sh.customily.com/api/standalone/item?orderId=12345" \
-  -H "Authorization: Bearer eyJhbGciOi..."
+  -H "x-api-key: YOUR_API_KEY"
 ```
 
 **Response:** an array of personalization items (same format as above).
 
+### Accounts With Several Stores
+
+Without a `shop` parameter, both endpoints look in the first store of your account. If you have more than one, add the store identifier:
+
+```bash
+curl -X GET "https://sh.customily.com/api/standalone/item?orderId=12345&shop=yourstandalonestore.com" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
 ## Authentication
 
-These endpoints require a JWT token in the `Authorization` header. See [Authentication](https://app.customily.com/swagger/index.html?url=/swagger/v1/swagger.json#/Authentication/GetToken) for how to obtain one.
+Send your account's API key in the `x-api-key` header. See [Authentication](../AUTHENTICATION.md#using-an-api-key) for how to get it.
+
+The API key gives access to your account, so call these endpoints only from your server, never from the browser.
+
+A JWT token in the `Authorization` header also works, but we recommend the API key: it doesn't expire and you don't need to store a password. Send one or the other, not both.
